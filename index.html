@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heems | Cybersecurity portfolio</title>
+<meta name="description" content="Home SOC lab, detection projects, embedded security builds and credentials.">
+<style>
+:root{
+  --bg:#0b1020; --panel:#121a2f; --line:#22304f; --text:#e6ecf8; --muted:#93a1bf;
+  --accent:#4cc2ff; --accent2:#7ee0a8; --warn:#ffb454;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f6f8fc; --panel:#fff; --line:#d9e0ee; --text:#0f1a33; --muted:#566384; --accent:#0a6fb3; --accent2:#13805a; --warn:#a85d00}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
+nav div a{margin-left:16px;color:var(--muted);font-size:14px}
+header.hero{padding:72px 0 40px}
+.hero code{color:var(--accent2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.hero h1{font-size:clamp(36px,8vw,60px);line-height:1.1;margin:10px 0 14px}
+.hero p{max-width:620px;color:var(--muted);font-size:18px;margin:0}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-size:15px}
+.btn.primary{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:600}
+section{padding:40px 0}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.links{margin-top:10px;font-size:14px}
+.links a{margin-right:14px}
+.status{font-size:12px;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.status.live{background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2)}
+.status.wip{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px}
+.creds{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.creds ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.creds li{margin:3px 0}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.road span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.road .now{border-color:var(--warn);color:var(--warn)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 44px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>heems</b><div><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#credentials">Credentials</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <code>$ whoami</code>
+  <h1>heems</h1>
+  <p>Cybersecurity, home SOC lab and detection engineering. I build and break things in my own lab, then write them up.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See projects</a>
+    <a class="btn" href="https://github.com/heemsec">GitHub</a>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Security tooling, embedded builds and self-hosted apps.</p>
+  <div class="grid">
+    <div class="card"><h3>Android hardening <span class="status live">guide</span></h3>
+      <p>No-root hardening and tooling for a stock Android phone using Shizuku, with session logs for every change.</p>
+      <div class="tags"><span class="tag">Android</span><span class="tag">Shizuku</span><span class="tag">ADB</span></div>
+      <div class="links"><a href="https://github.com/heemsec/android-hardening-and-tooling">Repo</a></div></div>
+    <div class="card"><h3>ESP32 Wi-Fi IDS <span class="status wip">in progress</span></h3>
+      <p>Passive ESP32-S3 detector for deauth floods and rogue access points. Alerts flow to Wazuh over syslog.</p>
+      <div class="tags"><span class="tag">ESP32-S3</span><span class="tag">Wazuh</span><span class="tag">802.11</span></div></div>
+    <div class="card"><h3>IoT honeypot <span class="status wip">in progress</span></h3>
+      <p>A decoy device starting with a fake router login, growing into a multi-service honeypot that feeds the SIEM.</p>
+      <div class="tags"><span class="tag">Deception</span><span class="tag">ESP32</span><span class="tag">Wazuh</span></div></div>
+    <div class="card"><h3>Guardian</h3>
+      <p>Shared blocklist for a home DNS filter on AdGuard Home, with a heartbeat and daily stats pushed back to the repo.</p>
+      <div class="tags"><span class="tag">DNS</span><span class="tag">AdGuard Home</span></div>
+      <div class="links"><a href="https://github.com/heemsec/guardian">Repo</a></div></div>
+    <div class="card"><h3>LabDeck <span class="status live">app</span></h3>
+      <p>Private, LAN-only homelab dashboard for Android. No accounts, no analytics, no cloud.</p>
+      <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Privacy</span></div>
+      <div class="links"><a href="https://github.com/heemsec/labdeck-app">Repo</a></div></div>
+    <div class="card"><h3>Homelab Notebook <span class="status live">live</span></h3>
+      <p>Browser notebook for lab hosts, IPs, VLANs and services. Prints a cheat sheet and draws a network diagram. Data stays on the device.</p>
+      <div class="tags"><span class="tag">PWA</span><span class="tag">Homelab</span></div>
+      <div class="links"><a href="https://heemsec.github.io/homelab-notebook/">Open</a><a href="https://github.com/heemsec/homelab-notebook">Repo</a></div></div>
+    <div class="card"><h3>Homelab Power <span class="status live">live</span></h3>
+      <p>Power draw and battery runtime calculator for lab gear, with a planner and Notebook interchange.</p>
+      <div class="tags"><span class="tag">PWA</span><span class="tag">Calculator</span></div>
+      <div class="links"><a href="https://heemsec.github.io/homelab-power/">Open</a><a href="https://github.com/heemsec/homelab-power">Repo</a></div></div>
+    <div class="card"><h3>RF multitool</h3>
+      <p>CC1101, nRF24 and PN532 hat on an ESP32 board running Bruce firmware, for learning sub-GHz, 2.4 GHz and NFC on gear I own.</p>
+      <div class="tags"><span class="tag">RF</span><span class="tag">NFC</span><span class="tag">Embedded</span></div></div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2>Home lab</h2>
+  <p class="sub">A Proxmox host built as a security lab and self-hosting platform.</p>
+  <div class="stack">
+    <span>Proxmox VE</span><span>Wazuh</span><span>AdGuard Home</span><span>Nginx Proxy Manager</span><span>Grafana</span><span>Uptime Kuma</span><span>Dockge</span><span>Home Assistant</span><span>Docker</span><span>Kali</span><span>Parrot OS</span>
+  </div>
+  <p class="sub" style="margin-top:18px">Detection pipeline: Wazuh agents on lab hosts, plus custom syslog sources from ESP32 sensors, decoded by custom Wazuh rules.</p>
+</div></section>
+
+<section id="credentials"><div class="wrap">
+  <h2>Credentials</h2>
+  <p class="sub">22 earned badges from Google, IBM and Cisco, with Security+ in progress.</p>
+  <div class="creds">
+    <div class="card"><h3>Google (Coursera)</h3>
+      <ul><li>Google Cybersecurity Professional Certificate (v2)</li></ul></div>
+    <div class="card"><h3>Cisco Networking Academy</h3>
+      <ul><li>Junior Cybersecurity Analyst Career Path</li><li>Ethical Hacker</li><li>Cyber Threat Management</li><li>Introduction to Cybersecurity</li><li>Networking Basics</li><li>Python Essentials 1</li><li>Python Essentials 2</li></ul></div>
+    <div class="card"><h3>IBM (Coursera)</h3>
+      <ul><li>Cybersecurity Analyst Professional Certificate (V2)</li><li>Cybersecurity Architecture (V2)</li><li>Cybersecurity Essentials</li><li>Cybersecurity Breach Case Studies</li><li>Incident Response and Digital Forensics</li><li>Penetration Testing, Threat Hunting and Cryptography</li><li>Network Security and Database Vulnerabilities</li><li>Database Essentials and Vulnerabilities</li><li>Operating Systems: Overview, Administration and Security</li><li>Introduction to Cybersecurity Tools and Cyberattacks (V3)</li><li>Introduction to Cybersecurity Careers</li><li>Generative AI Essentials for Cybersecurity</li><li>Cybersecurity Job Search, Resume and Interview Prep</li><li>CompTIA Security+ and CySA+ Exam Readiness (prep course)</li></ul></div>
+    <div class="card"><h3>In progress</h3>
+      <ul><li>CompTIA Security+ SY0-701</li><li>ISC2 Certified in Cybersecurity (CC)</li><li>Splunk for SOC Analysts</li><li>Python for Cybersecurity</li><li>TryHackMe and HackTheBox (active)</li></ul></div>
+  </div>
+  <h3 style="margin:26px 0 4px">Roadmap</h3>
+  <div class="road"><span class="now">Security+ SY0-701 (studying)</span>→<span>eJPT</span>→<span>PNPT</span>→<span>OSCP</span></div>
+</div></section>
+
+<footer><div class="wrap">
+  <a href="https://github.com/heemsec">github.com/heemsec</a> · Handle: heems · Home lab only; all testing is on gear I own.
+</div></footer>
+</body>
+</html>
