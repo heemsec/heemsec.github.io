@@ -8,69 +8,172 @@
 <style>
 :root{
   --bg:#15171a; --panel:#1d2024; --line:#32373d; --text:#e3e6e9; --muted:#8f979f;
-  --accent:#9db7c7; --accent2:#8fc0a0; --warn:#d6a653;
+  --accent:#9db7c7; --accent2:#8fc0a0; --warn:#d6a653; --on-accent:#101315;
+  --rail:#24282d; --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: light){
-  :root{--bg:#eceef0; --panel:#f8f9fa; --line:#cdd2d7; --text:#1c2024; --muted:#59616a; --accent:#3b586b; --accent2:#3d7656; --warn:#94610f}
+  :root{--bg:#eceef0; --panel:#f8f9fa; --line:#cdd2d7; --text:#1c2024; --muted:#59616a; --accent:#3b586b; --accent2:#3d7656; --warn:#94610f; --on-accent:#fff; --rail:#dde1e5}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-nav b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
-nav div a{margin-left:16px;color:var(--muted);font-size:14px}
-header.hero{padding:72px 0 40px}
-.hero code{color:var(--accent2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
-.hero h1{font-size:clamp(36px,8vw,60px);line-height:1.1;margin:10px 0 14px}
-.hero p{max-width:620px;color:var(--muted);font-size:18px;margin:0}
-.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+nav b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em}
+nav div a{margin-left:18px;color:var(--muted);font-size:14.5px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:620px}
+section{padding:56px 0}
+
+/* hero */
+.hero{padding:48px 0 24px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(76px,14vw,164px);line-height:.9;letter-spacing:-.06em;margin:0 0 20px}
+.hero p{color:var(--muted);font-size:19px;max-width:480px;margin:0}
+.btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-size:15px}
-.btn.primary{background:var(--accent);color:#101315;border-color:var(--accent);font-weight:600}
-section{padding:40px 0}
-h2{font-size:26px;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 22px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.units{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line);max-width:480px}
+.units li{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.units b{color:var(--accent2);font-weight:500;min-width:26px}
+.units li:first-child b{color:var(--warn)}
+.units span{color:var(--text)}
+
+/* rack frame: the one bold element */
+.rack{position:relative;justify-self:center;width:min(100%,400px);padding:0 34px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rack::before,.rack::after{content:"";position:absolute;top:0;bottom:0;width:30px;background:
+  radial-gradient(circle at 50% 8px,var(--bg) 0 4px,transparent 5px) 0 0/30px 52px repeat-y,var(--rail);
+  border:1px solid var(--line)}
+.rack::before{left:0;border-radius:6px 0 0 6px}
+.rack::after{right:0;border-radius:0 6px 6px 0}
+.rack img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-block:1px solid var(--line)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* builds: uniform spec-sheet tiles */
+.builds{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.shot figcaption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.shot figcaption b{font-weight:600}
+.shot figcaption span{color:var(--muted);font-size:13.5px;text-align:right}
+
+/* bruce feature */
+.rf{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center}
+.rf .big{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.rf .big img{width:100%;height:auto}
+.rf .big figcaption{padding:11px 16px;border-top:1px solid var(--line);font-size:14.5px}
+.rf .big figcaption b{font-weight:600}
+.rf .big figcaption span{color:var(--muted);font-size:13.5px;margin-left:10px}
+.rf h2{margin-bottom:12px}
+.rf p{color:var(--muted);margin:0 0 14px}
+.rf .inset{margin:18px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rf .inset figcaption{padding:8px 12px;font-size:13px;color:var(--muted);background:var(--panel)}
+
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{margin:0 0 6px;font-size:17px}
+.card h3{margin:0 0 6px;font-size:17px;font-weight:600}
 .card p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
 .links{margin-top:10px;font-size:14px}
 .links a{margin-right:14px}
-.status{font-size:12px;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.status{font-size:12px;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle;font-weight:500}
 .status.live{background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2)}
 .status.wip{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .stack{display:flex;flex-wrap:wrap;gap:8px}
 .stack span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px}
-.creds{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.creds{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .creds ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
 .creds li{margin:3px 0}
 .road{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .road span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
 .road .now{border-color:var(--warn);color:var(--warn)}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 44px;color:var(--muted);font-size:14px}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .rack{order:-1;width:min(100%,320px)}
+  .rf{grid-template-columns:1fr}
+  .builds{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px;padding-bottom:10px}
+  nav div a{margin:0 16px 0 0}
+  section{padding:40px 0}
+  .shot figcaption{flex-direction:column;gap:0}.shot figcaption span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.rack{animation:none}.shot img{transition:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>heems</b><div><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#credentials">Credentials</a></div></div></nav>
+<nav><div class="wrap"><b>heems</b><div><a href="#builds">Builds</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#credentials">Credentials</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
-  <code>$ whoami</code>
-  <h1>heems</h1>
-  <p>Cybersecurity, home SOC lab and detection engineering. I build and break things in my own lab, then write them up.</p>
-  <div class="btns">
-    <a class="btn primary" href="#projects">See projects</a>
-    <a class="btn" href="https://github.com/heemsec">GitHub</a>
+  <div>
+    <h1>heems</h1>
+    <p>Cybersecurity, home SOC lab and detection engineering. I build and break things in my own lab, then write them up.</p>
+    <div class="btns">
+      <a class="btn primary" href="#builds">See the builds</a>
+      <a class="btn" href="https://github.com/heemsec">GitHub</a>
+    </div>
+    <ul class="units">
+      <li><b>U1</b><span>Rack display for lab status</span></li>
+      <li><b>U2</b><span>12-port patch panel</span></li>
+      <li><b>U3</b><span>8-port switch with a labeled uplink to the router</span></li>
+      <li><b>U4</b><span>Mini PC running Proxmox and the Wazuh SIEM</span></li>
+      <li><b>U5</b><span>Power strip and exhaust fan</span></li>
+    </ul>
   </div>
+  <figure class="rack" style="margin:0">
+    <picture><source srcset="assets/homelab-rack.webp" type="image/webp"><img src="assets/homelab-rack.jpg" width="1000" height="1334" alt="Five-unit desktop server rack with a display, patch panel, switch, mini PC and power strip"></picture>
+  </figure>
 </div></header>
 
+<section id="builds"><div class="wrap">
+  <h2>On the bench</h2>
+  <p class="sub">Hardware I built and run in my own lab.</p>
+  <div class="builds">
+    <figure class="shot">
+      <picture><source srcset="assets/rack-display-dashboard.webp" type="image/webp"><img loading="lazy" src="assets/rack-display-dashboard.jpg" style="object-position:50% 40%" alt="Lab status dashboard on the rack display"></picture>
+      <figcaption><b>Rack display</b><span>Lab status at a glance</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <picture><source srcset="assets/bruce-wifi-menu.webp" type="image/webp"><img loading="lazy" src="assets/bruce-wifi-menu.jpg" style="object-position:50% 45%" alt="Bruce firmware Wi-Fi menu"></picture>
+      <figcaption><b>Wi-Fi menu</b><span>Bruce firmware, my own network</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <picture><source srcset="assets/rf-hat-build.webp" type="image/webp"><img loading="lazy" src="assets/rf-hat-build.jpg" style="object-position:50% 50%" alt="RF hat wired to an ESP32 board"></picture>
+      <figcaption><b>RF hat build</b><span>Hat wired to the ESP32 board</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <picture><source srcset="assets/cc1101-antenna.webp" type="image/webp"><img loading="lazy" src="assets/cc1101-antenna.jpg" style="object-position:50% 55%" alt="CC1101 module with an SMA antenna"></picture>
+      <figcaption><b>CC1101 module</b><span>Sub-GHz radio with its antenna</span></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="rf"><div class="wrap rf">
+  <figure class="big">
+    <picture><source srcset="assets/bruce-antennas.webp" type="image/webp"><img loading="lazy" src="assets/bruce-antennas.jpg" width="1400" height="1380" alt="RF multitool with two antennas and the IR Read screen"></picture>
+    <figcaption><b>Bruce firmware</b><span>IR Read with both antennas attached</span></figcaption>
+    
+  </figure>
+  <div>
+    <h2>RF multitool</h2>
+    <p>A CC1101, an nRF24 and a PN532 on an ESP32 board running Bruce firmware. It covers sub-GHz, 2.4 GHz, infrared and NFC.</p>
+    <p>I use it to learn how these protocols look on the air, and only on gear I own.</p>
+    <div class="tags"><span class="tag">CC1101</span><span class="tag">nRF24</span><span class="tag">PN532</span><span class="tag">Bruce</span></div>
+  </div>
+</div></section>
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="sub">Security tooling, embedded builds and self-hosted apps.</p>
+  <p class="sub">Security tooling and self-hosted apps.</p>
   <div class="grid">
     <div class="card"><h3>Android hardening <span class="status live">guide</span></h3>
       <p>No-root hardening and tooling for a stock Android phone using Shizuku, with session logs for every change.</p>
@@ -99,10 +202,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 44px;colo
       <p>Power draw and battery runtime calculator for lab gear, with a planner and Notebook interchange.</p>
       <div class="tags"><span class="tag">PWA</span><span class="tag">Calculator</span></div>
       <div class="links"><a href="https://heemsec.github.io/homelab-power/">Open</a><a href="https://github.com/heemsec/homelab-power">Repo</a></div></div>
-    <div class="card"><h3>RF multitool</h3>
-      <p>CC1101, nRF24 and PN532 hat on an ESP32 board running Bruce firmware, for learning sub-GHz, 2.4 GHz and NFC on gear I own.</p>
-      <div class="tags"><span class="tag">RF</span><span class="tag">NFC</span><span class="tag">Embedded</span></div></div>
-  </div>
+</div>
 </div></section>
 
 <section id="lab"><div class="wrap">
