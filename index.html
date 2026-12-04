@@ -1,10 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>heems | Cybersecurity portfolio</title>
 <meta name="description" content="Home SOC lab, security projects, embedded builds and credentials.">
+<meta name="theme-color" content="#020805">
+<link rel="canonical" href="https://heemsec.github.io/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23020805%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%2300ff66%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Courier%20New%2Cmonospace%22%20font-weight%3D%22700%22%20font-size%3D%2234%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300ff66%22%3Eh_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="heems | Cybersecurity portfolio">
+<meta property="og:description" content="Home SOC lab, security projects, embedded builds and credentials.">
+<meta property="og:url" content="https://heemsec.github.io/">
+<meta property="og:image" content="https://heemsec.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   color-scheme:dark;
@@ -17,7 +26,9 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px}
+a:focus-visible,.btn.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:3px;font-weight:700}
+.skip:focus{top:10px;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px}
 img{display:block;max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
@@ -39,7 +50,7 @@ section{padding:56px 0}
 .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-size:15px}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
 .units-tile{grid-column:1/4;grid-row:2;padding:20px}
-.units-tile h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.tile-title{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--text)}
 .units{list-style:none;margin:0;padding:0}
 .units li{display:flex;gap:12px;padding:5px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .units b{color:var(--accent2);font-weight:500;min-width:24px}
@@ -88,7 +99,6 @@ section{padding:56px 0}
 .road{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .road span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
 .road .now{border-color:var(--warn);color:var(--warn)}
-footer a{color:#05395a;text-decoration:underline}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 44px;color:var(--muted);font-size:14px}
 
 @media (max-width:860px){
@@ -122,7 +132,7 @@ h2{color:var(--accent);font-weight:700;letter-spacing:-.01em;text-shadow:0 0 12p
 h2::before{content:"> ";opacity:.6}
 .sub{color:var(--muted)}
 .intro h1{color:var(--accent);font-weight:700;letter-spacing:-.07em;text-shadow:0 0 6px rgba(0,255,102,.9),0 0 28px rgba(0,255,102,.45)}
-.intro h1::after{content:"_";animation:blink 1.1s steps(1) infinite}
+.intro h1::after{content:"_";content:"_" / "";animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .intro p{color:var(--text)}
 .tile,.card,.shot{border-radius:4px}
@@ -152,12 +162,15 @@ footer a{text-decoration:underline}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.intro h1::after{animation:none}}
 
+.sub a{text-decoration:underline}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="rain" aria-hidden="true"></canvas>
 <nav><div class="wrap"><b>heems</b><div><a href="#builds">Builds</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#credentials">Credentials</a></div></div></nav>
 
+<main id="main">
 <header class="hero"><div class="wrap bento">
   <div class="tile intro">
     <h1>heems</h1>
@@ -171,7 +184,7 @@ footer a{text-decoration:underline}
     <picture><source srcset="assets/homelab-rack.webp" type="image/webp"><img src="assets/homelab-rack.jpg" width="1000" height="1334" alt="Five-unit desktop server rack with a display, patch panel, switch, mini PC and power strip"></picture>
   </figure>
   <div class="tile units-tile">
-    <h3>The rack</h3>
+    <p class="tile-title">The rack</p>
     <ul class="units">
       <li><b>U1</b><span>Status display</span></li>
       <li><b>U2</b><span>12-port patch panel</span></li>
@@ -196,7 +209,7 @@ footer a{text-decoration:underline}
     </figure>
     <figure class="shot">
       <picture><source srcset="assets/bruce-wifi-menu.webp" type="image/webp"><img loading="lazy" src="assets/bruce-wifi-menu.jpg" style="object-position:50% 45%" alt="Bruce firmware Wi-Fi menu"></picture>
-      <figcaption><b>Wi-Fi menu</b><span>Bruce firmware, my own network</span></figcaption>
+      <figcaption><b>Wi-Fi menu</b><span>Bruce firmware, lab use only</span></figcaption>
     </figure>
     <figure class="shot">
       <picture><source srcset="assets/rf-hat-build.webp" type="image/webp"><img loading="lazy" src="assets/rf-hat-build.jpg" style="object-position:50% 50%" alt="RF hat wired to an ESP32 board"></picture>
@@ -216,33 +229,34 @@ footer a{text-decoration:underline}
     <div class="card"><h3>Android hardening <span class="status live">guide</span></h3>
       <p>No-root hardening and tooling for a stock Android phone using Shizuku, with session logs for every change.</p>
       <div class="tags"><span class="tag">Android</span><span class="tag">Shizuku</span><span class="tag">ADB</span></div>
-      <div class="links"><a href="https://github.com/heemsec/android-hardening-and-tooling">Repo</a></div></div>
+      <div class="links"><a href="https://github.com/heemsec/android-hardening-and-tooling" aria-label="Repo for Android hardening">Repo</a></div></div>
     <div class="card"><h3>ESP32 Wi-Fi IDS <span class="status wip">in progress</span></h3>
       <p>Passive ESP32-S3 detector for deauth floods and rogue access points. Alerts flow to Wazuh over syslog.</p>
       <div class="tags"><span class="tag">ESP32-S3</span><span class="tag">Wazuh</span><span class="tag">802.11</span></div>
-      <div class="links"><a href="https://github.com/heemsec/esp32-wifi-ids">Repo</a></div></div>
+      <div class="links"><a href="https://github.com/heemsec/esp32-wifi-ids" aria-label="Repo for ESP32 Wi-Fi IDS">Repo</a></div></div>
     <div class="card"><h3>IoT honeypot <span class="status wip">in progress</span></h3>
       <p>A decoy device starting with a fake router login, growing into a multi-service honeypot that feeds the SIEM.</p>
       <div class="tags"><span class="tag">Deception</span><span class="tag">ESP32</span><span class="tag">Wazuh</span></div></div>
     <div class="card"><h3>Guardian</h3>
       <p>Shared blocklist for a home DNS filter on AdGuard Home, with a heartbeat and daily stats pushed back to the repo.</p>
       <div class="tags"><span class="tag">DNS</span><span class="tag">AdGuard Home</span></div>
-      <div class="links"><a href="https://github.com/heemsec/guardian">Repo</a></div></div>
+      <div class="links"><a href="https://github.com/heemsec/guardian" aria-label="Repo for Guardian">Repo</a></div></div>
     <div class="card"><h3>LabDeck <span class="status live">app</span></h3>
       <p>Private, LAN-only homelab dashboard for Android. No accounts, no analytics, no cloud.</p>
       <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Privacy</span></div>
-      <div class="links"><a href="https://github.com/heemsec/labdeck-app">Repo</a></div></div>
+      <div class="links"><a href="https://github.com/heemsec/labdeck-app" aria-label="Repo for LabDeck">Repo</a></div></div>
     <div class="card"><h3>Homelab Notebook <span class="status live">live</span></h3>
       <p>Browser notebook for lab hosts, IPs, VLANs and services. Prints a cheat sheet and draws a network diagram. Data stays on the device.</p>
       <div class="tags"><span class="tag">PWA</span><span class="tag">Homelab</span></div>
-      <div class="links"><a href="https://heemsec.github.io/homelab-notebook/">Open</a><a href="https://github.com/heemsec/homelab-notebook">Repo</a></div></div>
+      <div class="links"><a href="https://heemsec.github.io/homelab-notebook/" aria-label="Open Homelab Notebook">Open</a><a href="https://github.com/heemsec/homelab-notebook" aria-label="Repo for Homelab Notebook">Repo</a></div></div>
     <div class="card"><h3>Homelab Power <span class="status live">live</span></h3>
       <p>Power draw and battery runtime calculator for lab gear, with a planner and Notebook interchange.</p>
       <div class="tags"><span class="tag">PWA</span><span class="tag">Calculator</span></div>
-      <div class="links"><a href="https://heemsec.github.io/homelab-power/">Open</a><a href="https://github.com/heemsec/homelab-power">Repo</a></div></div>
+      <div class="links"><a href="https://heemsec.github.io/homelab-power/" aria-label="Open Homelab Power">Open</a><a href="https://github.com/heemsec/homelab-power" aria-label="Repo for Homelab Power">Repo</a></div></div>
     <div class="card"><h3>RF multitool</h3>
       <p>CC1101, nRF24 and PN532 on an ESP32 board running Bruce firmware. Sub-GHz, 2.4 GHz, infrared and NFC, on gear I own.</p>
-      <div class="tags"><span class="tag">RF</span><span class="tag">NFC</span><span class="tag">Embedded</span></div></div>
+      <div class="tags"><span class="tag">RF</span><span class="tag">NFC</span><span class="tag">Embedded</span></div>
+      <div class="links"><a href="https://github.com/heemsec/nm-rf-hat-bruce" aria-label="Repo for RF multitool">Repo</a></div></div>
 </div>
 </div></section>
 
@@ -252,7 +266,7 @@ footer a{text-decoration:underline}
   <div class="stack">
     <span>Proxmox VE</span><span>Wazuh</span><span>AdGuard Home</span><span>Nginx Proxy Manager</span><span>Grafana</span><span>Uptime Kuma</span><span>Dockge</span><span>Home Assistant</span><span>Docker</span><span>Kali</span><span>Parrot OS</span>
   </div>
-  <p class="sub" style="margin-top:18px">Detection pipeline: Wazuh agents on lab hosts, plus custom syslog sources from ESP32 sensors, decoded by custom Wazuh rules.</p>
+  <p class="sub" style="margin-top:18px"><a href="https://github.com/heemsec/heems-homelab">Full build notes on GitHub.</a> Detection pipeline: Wazuh agents on lab hosts, plus custom syslog sources from ESP32 sensors, decoded by custom Wazuh rules.</p>
 </div></section>
 
 <section id="credentials"><div class="wrap">
@@ -273,6 +287,8 @@ footer a{text-decoration:underline}
   <h3 style="margin:26px 0 4px">Roadmap</h3>
   <div class="road"><span class="now">Security+ SY0-701 (studying)</span>→<span>eJPT</span>→<span>PNPT</span>→<span>OSCP</span></div>
 </div></section>
+
+</main>
 
 <footer><div class="wrap">
   <a href="https://github.com/heemsec">github.com/heemsec</a> · Handle: heems · Home lab only; all testing is on gear I own.
