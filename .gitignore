@@ -1,0 +1,25 @@
+# Local secrets
+.env*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor and IDE directories
+.idea/
+.vscode/
+.vs/
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# Raw photo originals. Keep EXIF-stripped web images (jpg, webp) tracked.
+*.HEIC
+*.heic
+*.RAW
+*.raw
+*.CR2
+*.cr2
+*.NEF
+*.nef
