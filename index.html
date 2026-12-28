@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>heems | Cybersecurity portfolio</title>
-<meta name="description" content="Home SOC lab, security projects, embedded builds and credentials.">
+<meta name="description" content="Home SOC lab, security projects, embedded builds, and credentials.">
 <meta name="theme-color" content="#020805">
 <link rel="canonical" href="https://heemsec.github.io/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23020805%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%2300ff66%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Courier%20New%2Cmonospace%22%20font-weight%3D%22700%22%20font-size%3D%2234%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300ff66%22%3Eh_%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="heems | Cybersecurity portfolio">
-<meta property="og:description" content="Home SOC lab, security projects, embedded builds and credentials.">
+<meta property="og:description" content="Home SOC lab, security projects, embedded builds, and credentials.">
 <meta property="og:url" content="https://heemsec.github.io/">
 <meta property="og:image" content="https://heemsec.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -182,7 +182,7 @@ footer a{text-decoration:underline}
     </div>
   </div>
   <figure class="rack">
-    <picture><source srcset="assets/homelab-rack.webp" type="image/webp"><img src="assets/homelab-rack.jpg" width="1000" height="1334" alt="Five-unit desktop server rack with a display, patch panel, switch, mini PC and power strip"></picture>
+    <picture><source srcset="assets/homelab-rack.webp" type="image/webp"><img src="assets/homelab-rack.jpg" width="1000" height="1334" alt="Five-unit desktop server rack with a display, patch panel, switch, mini PC, and power strip"></picture>
   </figure>
   <div class="tile units-tile">
     <p class="tile-title">The rack</p>
@@ -206,7 +206,7 @@ footer a{text-decoration:underline}
   <div class="builds">
     <figure class="shot">
       <picture><source srcset="assets/rack-display-dashboard.webp" type="image/webp"><img loading="lazy" src="assets/rack-display-dashboard.jpg" style="object-position:50% 40%" alt="Lab status dashboard on the rack display"></picture>
-      <figcaption><b>Rack display</b><span>Lab status at a glance</span></figcaption>
+      <figcaption><b>Rack display</b><span>Shows which lab hosts are up</span></figcaption>
     </figure>
     <figure class="shot">
       <picture><source srcset="assets/bruce-wifi-menu.webp" type="image/webp"><img loading="lazy" src="assets/bruce-wifi-menu.jpg" style="object-position:50% 45%" alt="Bruce firmware Wi-Fi menu"></picture>
@@ -232,30 +232,30 @@ footer a{text-decoration:underline}
       <div class="tags"><span class="tag">Android</span><span class="tag">Shizuku</span><span class="tag">ADB</span></div>
       <div class="links"><a href="https://github.com/heemsec/android-hardening-and-tooling" aria-label="Repo for Android hardening">Repo</a></div></div>
     <div class="card"><h3>ESP32 Wi-Fi IDS <span class="status wip">in progress</span></h3>
-      <p>Passive ESP32-S3 detector for deauth floods and rogue access points. Alerts flow to Wazuh over syslog.</p>
+      <p>Passive ESP32-S3 detector for deauth floods and rogue access points. It sends alerts to Wazuh over syslog.</p>
       <div class="tags"><span class="tag">ESP32-S3</span><span class="tag">Wazuh</span><span class="tag">802.11</span></div>
       <div class="links"><a href="https://github.com/heemsec/esp32-wifi-ids" aria-label="Repo for ESP32 Wi-Fi IDS">Repo</a></div></div>
     <div class="card"><h3>IoT honeypot <span class="status wip">in progress</span></h3>
-      <p>A decoy device starting with a fake router login, growing into a multi-service honeypot that feeds the SIEM.</p>
+      <p>A decoy device that starts with a fake router login. I'm building it into a multi-service honeypot that sends events to the SIEM.</p>
       <div class="tags"><span class="tag">Deception</span><span class="tag">ESP32</span><span class="tag">Wazuh</span></div></div>
     <div class="card"><h3>Guardian</h3>
-      <p>Shared blocklist for a home DNS filter on AdGuard Home, with a heartbeat and daily stats pushed back to the repo.</p>
+      <p>Shared blocklist for a home DNS filter on AdGuard Home. The filter pushes a heartbeat and daily stats back to the repo.</p>
       <div class="tags"><span class="tag">DNS</span><span class="tag">AdGuard Home</span></div>
       <div class="links"><a href="https://github.com/heemsec/guardian" aria-label="Repo for Guardian">Repo</a></div></div>
     <div class="card"><h3>LabDeck <span class="status live">app</span></h3>
-      <p>Private, LAN-only homelab dashboard for Android. No accounts, no analytics, no cloud.</p>
+      <p>Private Android dashboard for the homelab, LAN only. It has no accounts, analytics, or cloud.</p>
       <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Privacy</span></div>
       <div class="links"><a href="https://github.com/heemsec/labdeck-app" aria-label="Repo for LabDeck">Repo</a></div></div>
     <div class="card"><h3>Homelab Notebook <span class="status live">live</span></h3>
-      <p>Browser notebook for lab hosts, IPs, VLANs and services. Prints a cheat sheet and draws a network diagram. Data stays on the device.</p>
+      <p>Browser notebook for lab hosts, IPs, VLANs, and services. It prints a cheat sheet and draws a network diagram. Data stays on the device.</p>
       <div class="tags"><span class="tag">PWA</span><span class="tag">Homelab</span></div>
       <div class="links"><a href="https://heemsec.github.io/homelab-notebook/" aria-label="Open Homelab Notebook">Open</a><a href="https://github.com/heemsec/homelab-notebook" aria-label="Repo for Homelab Notebook">Repo</a></div></div>
     <div class="card"><h3>Homelab Power <span class="status live">live</span></h3>
-      <p>Power draw and battery runtime calculator for lab gear, with a planner and Notebook interchange.</p>
+      <p>Calculator for lab power draw and battery runtime, with a planner. It can send labs to and from Homelab Notebook.</p>
       <div class="tags"><span class="tag">PWA</span><span class="tag">Calculator</span></div>
       <div class="links"><a href="https://heemsec.github.io/homelab-power/" aria-label="Open Homelab Power">Open</a><a href="https://github.com/heemsec/homelab-power" aria-label="Repo for Homelab Power">Repo</a></div></div>
     <div class="card"><h3>RF multitool</h3>
-      <p>CC1101, nRF24 and PN532 on an ESP32 board running Bruce firmware. Sub-GHz, 2.4 GHz, infrared and NFC, on gear I own.</p>
+      <p>CC1101, nRF24, and PN532 on an ESP32 board running Bruce firmware. Sub-GHz, 2.4 GHz, infrared, and NFC, on gear I own.</p>
       <div class="tags"><span class="tag">RF</span><span class="tag">NFC</span><span class="tag">Embedded</span></div>
       <div class="links"><a href="https://github.com/heemsec/nm-rf-hat-bruce" aria-label="Repo for RF multitool">Repo</a></div></div>
 </div>
@@ -263,16 +263,16 @@ footer a{text-decoration:underline}
 
 <section id="lab"><div class="wrap">
   <h2>Home lab</h2>
-  <p class="sub">A Proxmox host built as a security lab and self-hosting platform.</p>
+  <p class="sub">A Proxmox host I use as a security lab and for self-hosting.</p>
   <div class="stack">
     <span>Proxmox VE</span><span>Wazuh</span><span>AdGuard Home</span><span>Nginx Proxy Manager</span><span>Grafana</span><span>Uptime Kuma</span><span>Dockge</span><span>Home Assistant</span><span>Docker</span><span>Kali</span><span>Parrot OS</span>
   </div>
-  <p class="sub" style="margin-top:18px"><a href="https://github.com/heemsec/heems-homelab">Full build notes on GitHub.</a> Detection pipeline: Wazuh agents on lab hosts, plus custom syslog sources from ESP32 sensors, decoded by custom Wazuh rules.</p>
+  <p class="sub" style="margin-top:18px"><a href="https://github.com/heemsec/heems-homelab">Full build notes on GitHub.</a> Wazuh agents run on the lab hosts. ESP32 sensors send custom syslog, and custom Wazuh rules decode those logs.</p>
 </div></section>
 
 <section id="credentials"><div class="wrap">
   <h2>Credentials</h2>
-  <p class="sub">Earned credentials from Google, IBM, Cisco and Infosec, with Security+ in progress.</p>
+  <p class="sub">Earned credentials from Google, IBM, Cisco, and Infosec. Security+ is in progress.</p>
   <div class="creds">
     <div class="card"><h3>Google</h3>
       <ul><li>Google Cybersecurity Professional Certificate (v2)</li><li>Foundations of Cybersecurity</li><li>Play It Safe: Manage Security Risks</li><li>Connect and Protect: Networks and Network Security</li><li>Tools of the Trade: Linux and SQL</li><li>Assets, Threats, and Vulnerabilities</li><li>Sound the Alarm: Detection and Response</li><li>Automate Cybersecurity Tasks with Python</li><li>Put It to Work: Prepare for Cybersecurity Jobs</li></ul></div>
